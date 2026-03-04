@@ -1,0 +1,9 @@
+fastapi>=0.111.0
+uvicorn[standard]>=0.30.1
+httpx>=0.27.0
+mitmproxy>=10.3.1
+websockets>=12.0
+pydantic>=2.7.4
+reportlab>=4.2.2
+jinja2>=3.1.2
+pyinstaller>=6.3.0

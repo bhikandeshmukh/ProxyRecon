@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual environments
+.venv/
+venv/
+backend/.venv/
+
+# Build artifacts
+build/
+dist/
+*.spec
+*.exe
+
+# Runtime output / reports
+output/
+*.db
+ProxyRecon_API_Report.json
+ProxyRecon_API_Report.pdf
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local tool metadata
+.claude/

@@ -1,0 +1,103 @@
+name: Build & Release ProxyRecon EXE
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      create_release:
+        description: "Create GitHub Release"
+        required: false
+        type: boolean
+        default: true
+      tag_name:
+        description: "Release tag (optional for manual run, e.g. v2.1.0)"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows-exe:
+    name: Build Windows EXE
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Upgrade pip
+        run: python -m pip install --upgrade pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install -r backend/requirements.txt
+          python -m pip install pyinstaller
+
+      - name: Build executable
+        run: python build_exe.py
+
+      - name: Verify build output
+        shell: pwsh
+        run: |
+          if (!(Test-Path "dist/ProxyRecon.exe")) {
+            Write-Error "dist/ProxyRecon.exe not found"
+            exit 1
+          }
+          $hash = Get-FileHash "dist/ProxyRecon.exe" -Algorithm SHA256
+          "$($hash.Hash)  ProxyRecon.exe" | Out-File -FilePath "dist/ProxyRecon.exe.sha256" -Encoding ascii
+
+      - name: Upload EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ProxyRecon-windows-exe
+          path: |
+            dist/ProxyRecon.exe
+            dist/ProxyRecon.exe.sha256
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    needs: build-windows-exe
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' || github.event.inputs.create_release == 'true'
+
+    steps:
+      - name: Download built artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ProxyRecon-windows-exe
+          path: release-assets
+
+      - name: Resolve release tag
+        id: tag
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            echo "value=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          else
+            if [ -n "${{ github.event.inputs.tag_name }}" ]; then
+              echo "value=${{ github.event.inputs.tag_name }}" >> "$GITHUB_OUTPUT"
+            else
+              echo "value=v0.0.0-manual-${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+
+      - name: Create GitHub release with EXE
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.value }}
+          name: ProxyRecon ${{ steps.tag.outputs.value }}
+          files: |
+            release-assets/ProxyRecon.exe
+            release-assets/ProxyRecon.exe.sha256
+          draft: false
+          prerelease: false
+          generate_release_notes: true
