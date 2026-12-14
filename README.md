@@ -1,19 +1,19 @@
-<div align="center">
+<p align="center"><img src="assets/header.svg" width="100%" alt="PROXYRECON — An HTTP analysis &amp; API reverse-engineering toolkit — deep inspection of a target URL's requests, built on Mitmproxy + FastAPI, packaged as a single executable." /></p>
 
-# 🛰️ ProxyRecon
+<div align="center">
 
 **An HTTP analysis & API reverse-engineering toolkit — deep inspection of a target URL's requests, built on Mitmproxy + FastAPI, packaged as a single executable.**
 
 <br/>
 
-<img src="https://img.shields.io/badge/Python-1e293b?style=for-the-badge&logo=python&logoColor=38bdf8" alt="Python" />
-<img src="https://img.shields.io/badge/FastAPI-1e293b?style=for-the-badge&logo=fastapi&logoColor=38bdf8" alt="FastAPI" />
-<img src="https://img.shields.io/badge/mitmproxy-1e293b?style=for-the-badge&logo=mitmproxy&logoColor=38bdf8" alt="mitmproxy" />
-<img src="https://img.shields.io/badge/License-MIT-1e293b?style=for-the-badge&logoColor=22c55e" alt="MIT" />
+<img src="https://img.shields.io/badge/Python-ea580c?style=for-the-badge&logo=python&logoColor=fff7ed" alt="Python" />
+<img src="https://img.shields.io/badge/FastAPI-ea580c?style=for-the-badge&logo=fastapi&logoColor=fff7ed" alt="FastAPI" />
+<img src="https://img.shields.io/badge/mitmproxy-ea580c?style=for-the-badge&logo=mitmproxy&logoColor=fff7ed" alt="mitmproxy" />
+<img src="https://img.shields.io/badge/License-MIT-ea580c?style=for-the-badge&logoColor=fff7ed" alt="MIT" />
 
 </div>
 
----
+<img src="assets/divider.svg" width="100%" alt="" />
 
 ## ✨ Features
 
@@ -24,6 +24,8 @@
 - Ships as a single executable, with a PDF report generator for captured APIs
 
 ---
+
+<img src="assets/divider.svg" width="100%" alt="" />
 
 ## 🚀 Getting started
 
@@ -40,28 +42,20 @@ A single-file executable can be built with `python build_exe.py`.
 
 ---
 
+<img src="assets/divider.svg" width="100%" alt="" />
+
 ## 🛠️ Tech stack
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=python,fastapi&theme=dark" alt="Stack" />
+  <img src="https://skillicons.dev/icons?i=python,fastapi&theme=light" alt="Stack" />
 </p>
 
 ---
 
+<img src="assets/divider.svg" width="100%" alt="" />
+
 ## 📄 License
 
 Released under the [MIT License](LICENSE).
----
 
-<div align="center">
-
-<sub>Built by <b>Bhikan Deshmukh</b> — AI agents · e-commerce automation · dashboards · apps</sub>
-
-<br/><br/>
-
-<a href="mailto:thebhikandeshmukh@gmail.com"><img src="https://img.shields.io/badge/Email-1e293b?style=for-the-badge&logo=gmail&logoColor=38bdf8" alt="Email" /></a>
-<a href="https://www.linkedin.com/in/bhikanbeshmukh/"><img src="https://img.shields.io/badge/LinkedIn-1e293b?style=for-the-badge&logo=linkedin&logoColor=38bdf8" alt="LinkedIn" /></a>
-<a href="https://t.me/bhikan_deshmukh"><img src="https://img.shields.io/badge/Telegram-1e293b?style=for-the-badge&logo=telegram&logoColor=38bdf8" alt="Telegram" /></a>
-<a href="https://github.com/bhikandeshmukh"><img src="https://img.shields.io/badge/GitHub-1e293b?style=for-the-badge&logo=github&logoColor=38bdf8" alt="GitHub" /></a>
-
-</div>
+<p align="center"><img src="assets/footer.svg" width="100%" alt="" /></p>
